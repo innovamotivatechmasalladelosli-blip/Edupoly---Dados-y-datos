@@ -1,20 +1,30 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Router as WouterRouter, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Game from "./pages/Game";
 
+// GitHub Pages serves this project from a repository subdirectory. Wouter
+// needs that prefix removed before matching the application's `/` route.
+const GITHUB_PAGES_BASE = "/Edupoly---Dados-y-datos";
+const appBase =
+  window.location.pathname === GITHUB_PAGES_BASE ||
+  window.location.pathname.startsWith(`${GITHUB_PAGES_BASE}/`)
+    ? GITHUB_PAGES_BASE
+    : "";
 
 function Router() {
   return (
-    <Switch>
-      <Route path={"/"} component={Game} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <WouterRouter base={appBase}>
+      <Switch>
+        <Route path={"/"} component={Game} />
+        <Route path={"/404"} component={NotFound} />
+        {/* Final fallback route */}
+        <Route component={NotFound} />
+      </Switch>
+    </WouterRouter>
   );
 }
 
